@@ -154,8 +154,10 @@ services:
     # (>= 1.31.1 fixes CVE-2026-9256, a heap overflow in ngx_http_rewrite_module;
     #  1.31.7 fixes CVE-2026-93479 and CVE-2026-15176, among others;
     #  1.31.9 fixes CVE-2026-123633 and CVE-2026-123007, the unauthenticated HTTP/2 RCE flaws
-    #  — we enable http2 and act as a reverse proxy, so both are exploitable)
-    image: nginx:1.31.9-alpine@sha256:0713660ff64e819a478be0d69ae314e52d21623c93672edd9f381a6e66fd95ff
+    #  — we enable http2 and act as a reverse proxy, so both are exploitable;
+    #  1.31.11 fixes CVE-2026-137663 (use-after-free when discarding a request body) and
+    #  CVE-2026-141128 (segfault in TLS 1.3 keepalive connections), among others)
+    image: nginx:1.31.11-alpine@sha256:05bbdd396baa23e1a0d84ea5d8794b5fc2ff3f1039570159041fd859d7fec96e
     ports:
       - "80:80"
       - "443:443"
